@@ -453,10 +453,15 @@
           <td class="r num">${t.rank}</td></tr>`).join("")}</tbody>`;
     if (hintId) document.getElementById(hintId).textContent = hintText;
   }
-  pollTable("acc-table", D.groups.acc, "acc-hint", `${D.groups.acc.length} teams`);
+  const avgRank = names => {
+    const r = names.map(n => byName.get(n)).filter(Boolean).map(t => t.rank);
+    return (r.reduce((s, x) => s + x, 0) / r.length).toFixed(1);
+  };
+  pollTable("acc-table", D.groups.acc, "acc-hint",
+            `${D.groups.acc.length} teams · avg national rank ${avgRank(D.groups.acc)}`);
   const swcConfs = [...new Set(D.groups.swc.map(n => (byName.get(n) || {}).conference).filter(Boolean))].sort();
   pollTable("swc-table", D.groups.swc, "swc-hint",
-            `Nine schools, ${swcConfs.length} conferences today: ${swcConfs.join(", ")}`);
+            `Nine schools, ${swcConfs.length} conferences today: ${swcConfs.join(", ")} · avg national rank ${avgRank(D.groups.swc)}`);
 
   // ---- full table
   let sortKey = "rank", sortDir = 1;
