@@ -412,6 +412,29 @@
     }
   });
 
+  // ---- conference averages (display only: a mean of the published ranks)
+  (function () {
+    const by = new Map();
+    D.teams.forEach(t => { (by.get(t.conference) || by.set(t.conference, []).get(t.conference)).push(t); });
+    const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+    const rows = [...by].map(([conf, ts]) => ({
+      conf, n: ts.length, avgRank: mean(ts.map(t => t.rank)),
+      avgRating: mean(ts.map(t => t.rating)),
+      best: ts.reduce((b, t) => t.rank < b.rank ? t : b),
+    })).sort((x, y) => x.avgRank - y.avgRank);
+    document.getElementById("conf-table").innerHTML =
+      `<thead><tr><th class="r">#</th><th>Conference</th><th class="r">Avg rank</th>
+        <th class="r">Avg rating</th><th class="r">Teams</th><th>Top team</th></tr></thead>
+       <tbody>${rows.map((r, i) => `
+        <tr><td class="r num">${i + 1}</td>
+          <td><strong>${r.conf}</strong></td>
+          <td class="r num">${r.avgRank.toFixed(1)}</td>
+          <td class="r num">${signed(half(r.avgRating))}</td>
+          <td class="r num">${r.n}</td>
+          <td>${r.best.name} <span class="num">(#${r.best.rank})</span></td></tr>`).join("")}</tbody>`;
+    document.getElementById("conf-hint").textContent = "Lower average rank is stronger";
+  })();
+
   // ---- polls
   function pollTable(elId, names, hintId, hintText) {
     const rows = names.map(n => byName.get(n)).filter(Boolean)
