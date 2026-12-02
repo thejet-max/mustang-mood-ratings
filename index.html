@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mustang Mood Ratings</title>
+<meta name="description" content="College football power ratings from the Mustang Mood: a matchup engine, this week's slate, last week graded, the ACC and Southwest Conference legacy polls, and every FBS team.">
+<meta name="theme-color" content="#C8102E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TMM Ratings">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="print.css" id="print-css" media="print">
+</head>
+<body data-tab="matchup">
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <span class="mark"><b>TMM</b>Ratings</span>
+    <span class="fresh" id="fresh" aria-live="polite">Loading ratings…</span>
+    <span class="badge-offline" id="offline-badge" hidden>Offline</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="status-msg" id="status-msg" hidden></p>
+
+  <div id="app" hidden>
+  <header class="masthead">
+    <div>
+      <div class="brand">Pony Up Dallas</div>
+      <h1>Mustang Mood<br>Ratings Room</h1>
+      <p class="sub">Every FBS team on one points scale. The spread between any two is the difference between their numbers, plus home field.</p>
+      <p class="print-only print-meta" id="print-meta"></p>
+    </div>
+    <div class="stamp">
+      <div class="k">Through</div>
+      <div class="v" id="stamp-week">—</div>
+      <div class="k" style="margin-top:10px">Home field</div>
+      <div class="v num" id="stamp-hfa">—</div>
+      <div class="stamp-actions">
+        <button type="button" class="ghost" id="pdf-btn">Save as PDF</button>
+        <span class="pdf-note" id="pdf-note" role="status" hidden></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabpanel active" id="tab-matchup" role="tabpanel" aria-labelledby="t-matchup">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Matchup engine</h2>
+      <span class="hint" id="matchup-hint">Any two teams — they never have to play each other</span>
+    </div>
+    <div class="panel-body">
+      <div class="pickers">
+        <label class="field"><span class="k">Team</span><select id="teamA"></select></label>
+        <div class="versus">VS</div>
+        <label class="field"><span class="k">Opponent</span><select id="teamB"></select></label>
+      </div>
+
+      <div class="venue" role="group" aria-label="Venue">
+        <button type="button" id="v-neutral" aria-pressed="true">Neutral field</button>
+        <button type="button" id="v-a" aria-pressed="false">At <span id="v-a-name">—</span></button>
+        <button type="button" id="v-b" aria-pressed="false">At <span id="v-b-name">—</span></button>
+      </div>
+
+      <div class="result">
+        <div class="line" id="headline">—</div>
+        <div class="wp">
+          <div class="wp-bar"><div class="wp-fill" id="wp-fill" style="width:50%"></div><div class="wp-rest" style="flex:1"></div></div>
+          <div class="wp-legend"><span id="wp-a">—</span><span id="wp-b">—</span></div>
+        </div>
+        <div class="readout">
+          <div class="tile"><div class="k">Projected total</div><div class="v num" id="total">—</div></div>
+          <div class="tile"><div class="k">Confidence</div><div class="v num" id="sigma">—</div></div>
+          <div class="tile"><div class="k">Home field used</div><div class="v num" id="hfa-used">—</div></div>
+        </div>
+
+        <div class="whatif">
+          <div>
+            <div class="k"><span id="wi-a-name">Team</span><span class="num" id="wi-a-val">+0.0</span></div>
+            <input type="range" id="wi-a" min="-14" max="14" step="0.5" value="0" aria-label="Adjust first team's rating">
+          </div>
+          <div>
+            <div class="k"><span id="wi-b-name">Opponent</span><span class="num" id="wi-b-val">+0.0</span></div>
+            <input type="range" id="wi-b" min="-14" max="14" step="0.5" value="0" aria-label="Adjust second team's rating">
+          </div>
+        </div>
+
+        <div class="share-row">
+          <button type="button" class="share" id="share-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+            Share this matchup
+          </button>
+          <span class="share-note" id="share-note" role="status"></span>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card-team" id="card-a"></div>
+        <div class="card-team" id="card-b"></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="tabpanel" id="tab-slate" role="tabpanel" aria-labelledby="t-slate">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>This week's slate</h2>
+      <div class="slate-controls">
+        <button type="button" class="chip" id="f-fbs" aria-pressed="true">FBS only</button>
+        <button type="button" class="chip" id="f-gap" aria-pressed="false">Biggest disagreements</button>
+        <span class="hint" id="slate-count"></span>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div id="slate"></div>
+      <p class="empty" id="slate-note" hidden></p>
+    </div>
+  </section>
+  </div>
+
+  <div class="tabpanel" id="tab-graded" role="tabpanel" aria-labelledby="t-graded">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Last week, graded</h2>
+      <div class="slate-controls">
+        <button type="button" class="chip" id="r-fbs" aria-pressed="true">FBS only</button>
+        <button type="button" class="chip" id="r-miss" aria-pressed="false">Biggest misses</button>
+        <span class="hint" id="results-count"></span>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="scoreline" id="results-summary"></div>
+      <p class="verdict" id="results-verdict"></p>
+      <div id="results"></div>
+    </div>
+  </section>
+  </div>
+
+  <div class="tabpanel" id="tab-polls" role="tabpanel" aria-labelledby="t-polls">
+  <section class="panel">
+    <div class="panel-head"><h2>ACC power poll</h2><span class="hint" id="acc-hint"></span></div>
+    <div class="panel-body"><div class="scroller"><table id="acc-table"></table></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Southwest Conference legacy poll</h2><span class="hint" id="swc-hint"></span></div>
+    <div class="panel-body"><div class="scroller"><table id="swc-table"></table></div></div>
+  </section>
+  </div>
+
+  <div class="tabpanel" id="tab-teams" role="tabpanel" aria-labelledby="t-teams">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>All FBS ratings</h2>
+      <div class="toolbar"><input type="search" id="search" placeholder="Find a team…" aria-label="Find a team"></div>
+    </div>
+    <div class="panel-body"><div class="scroller"><table id="all-table"></table></div></div>
+  </section>
+  </div>
+
+  <div class="tabpanel" id="tab-about" role="tabpanel" aria-labelledby="t-about">
+  <section class="panel">
+    <div class="panel-head"><h2>How much to trust this</h2></div>
+    <div class="panel-body">
+      <div class="facts">
+        <div><div class="k">Backtest MAE</div><div class="v num" id="f-mae">—</div><div class="d">2021–2025, walk-forward</div></div>
+        <div><div class="k">Market MAE</div><div class="v num" id="f-mkt">—</div><div class="d">same games, closing line</div></div>
+        <div><div class="k">Held out</div><div class="v num" id="f-held">—</div><div class="d">2024–25, never tuned on</div></div>
+        <div><div class="k">Against the spread</div><div class="v num" id="f-ats">—</div><div class="d">break-even is 52.4%</div></div>
+      </div>
+      <ul class="caveats">
+        <li>The model is <strong>worse than the market</strong>, and that is the expected result for a good public model. Its value is in the disagreements and in questions the market never prices.</li>
+        <li>Margins scatter about 15 points around any spread. Half a season's games land more than two touchdowns off the number — a miss on Saturday is the distribution working, not the model breaking.</li>
+        <li>Early-season numbers are genuinely fragile: through September the only games linking conferences are the handful of non-conference matchups.</li>
+        <li>Cross-season comparisons assume the FBS average holds steady from year to year. It roughly does, but it is an assumption.</li>
+      </ul>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <footer class="site-footer">Content and analysis only — nothing here is betting advice.</footer>
+</div>
+
+<div class="sheet" id="install-banner" role="dialog" aria-label="Install this app" hidden>
+  <span class="msg">Install: tap Share, then Add to Home Screen.</span>
+  <button type="button" id="install-close" aria-label="Dismiss">×</button>
+</div>
+<button type="button" class="sheet" id="update-toast" hidden>New ratings available - tap to refresh.</button>
+
+<nav class="tabbar" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" id="t-matchup" data-tab="matchup" aria-controls="tab-matchup" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/></svg>Matchup</button>
+  <button type="button" role="tab" id="t-slate" data-tab="slate" aria-controls="tab-slate" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Slate</button>
+  <button type="button" role="tab" id="t-graded" data-tab="graded" aria-controls="tab-graded" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Graded</button>
+  <button type="button" role="tab" id="t-polls" data-tab="polls" aria-controls="tab-polls" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/></svg>Polls</button>
+  <button type="button" role="tab" id="t-teams" data-tab="teams" aria-controls="tab-teams" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>Teams</button>
+  <button type="button" role="tab" id="t-about" data-tab="about" aria-controls="tab-about" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>About</button>
+</nav>
+
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+/* Mustang Mood Ratings: app styles.
+   Section 1 is the dashboard's own stylesheet, carried over unchanged.
+   Section 2 adds the installable-app layer: self-hosted fonts, app bar,
+   bottom tabs, safe areas and 44pt tap targets. */
+
+/* Self-hosted so the app keeps its type offline (SIL OFL, see fonts/). */
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+/* ================= 1. dashboard styles (unchanged) ================= */
+/* Palette carries the PNG poll cards onto the web, so the segment reads
+   as one brand: SMU crimson as the single accent, a lifted blue for data,
+   navy-biased neutrals rather than flat grey. */
+:root {
+  --ground: #F4F2EE;
+  --surface: #FFFFFF;
+  --surface-2: #EEEBE5;
+  --line: #DAD5CC;
+  --ink: #131C2E;
+  --ink-2: #45506A;
+  --ink-3: #6E7996;
+  --accent: #C8102E;
+  --accent-soft: rgba(200, 16, 46, 0.10);
+  --data: #2B55C4;
+  --data-soft: rgba(43, 85, 196, 0.14);
+  --good: #12806A;
+  --bad: #C0392F;
+  --shadow: 0 1px 2px rgba(19,28,46,.06), 0 8px 24px rgba(19,28,46,.06);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0B1220;
+    --surface: #141F35;
+    --surface-2: #1B2842;
+    --line: #26344F;
+    --ink: #F2F5FB;
+    --ink-2: #B6C1D6;
+    --ink-3: #8695B0;
+    --accent: #FF4A62;
+    --accent-soft: rgba(255, 74, 98, 0.14);
+    --data: #4C7DF0;
+    --data-soft: rgba(76, 125, 240, 0.18);
+    --good: #5AC8A8;
+    --bad: #E06C75;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0B1220;
+  --surface: #141F35;
+  --surface-2: #1B2842;
+  --line: #26344F;
+  --ink: #F2F5FB;
+  --ink-2: #B6C1D6;
+  --ink-3: #8695B0;
+  --accent: #FF4A62;
+  --accent-soft: rgba(255, 74, 98, 0.14);
+  --data: #4C7DF0;
+  --data-soft: rgba(76, 125, 240, 0.18);
+  --good: #5AC8A8;
+  --bad: #E06C75;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+
+h1, h2, h3 { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; margin: 0; text-wrap: balance; }
+.num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* ---------- masthead ---------- */
+.masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.brand { font: 800 13px/1 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+.sub { color: var(--ink-3); font-size: 15px; margin-top: 8px; }
+.stamp { text-align: right; }
+.stamp .k { font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.stamp .v { font-size: 20px; font-weight: 600; }
+
+/* ---------- panels ---------- */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.panel + .panel { margin-top: 24px; }
+.panel-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.panel-head h2 { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+.panel-head .hint { color: var(--ink-3); font-size: 13px; }
+.panel-body { padding: 22px; }
+
+/* ---------- matchup hero ---------- */
+.pickers { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: end; }
+@media (max-width: 680px) { .pickers { grid-template-columns: 1fr; } .versus { justify-self: start; } }
+label.field { display: block; }
+label.field .k { display: block; font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 7px; }
+select, input[type="search"] {
+  width: 100%; padding: 11px 12px; font: 500 16px/1.2 "Source Sans 3", sans-serif;
+  color: var(--ink); background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 8px; appearance: none;
+}
+select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.versus { font: 800 13px/1 Archivo, sans-serif; color: var(--ink-3); letter-spacing: .12em; padding-bottom: 14px; }
+
+.venue { display: flex; gap: 4px; margin-top: 18px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px; flex-wrap: wrap; }
+.venue button {
+  flex: 1 1 auto; min-width: 110px; padding: 9px 10px; border: 0; border-radius: 6px; cursor: pointer;
+  font: 600 14px/1.2 "Source Sans 3", sans-serif; color: var(--ink-2); background: transparent;
+}
+.venue button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.result { margin-top: 22px; padding: 24px; background: var(--surface-2); border-radius: var(--radius); border: 1px solid var(--line); }
+.line { font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(26px, 4.4vw, 40px); letter-spacing: -.02em; line-height: 1.05; }
+.line .accent { color: var(--accent); }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 22px; }
+.tile .k { font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.tile .v { font-size: 24px; font-weight: 600; margin-top: 5px; }
+
+.wp { margin-top: 20px; }
+.wp-bar { height: 10px; border-radius: 5px; background: var(--data-soft); overflow: hidden; display: flex; }
+.wp-fill { background: var(--accent); }
+.wp-rest { background: var(--data); }
+.wp-legend { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+
+.whatif { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 680px) { .whatif { grid-template-columns: 1fr; } }
+.whatif .k { font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); display: flex; justify-content: space-between; margin-bottom: 8px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+@media (max-width: 680px) { .split { grid-template-columns: 1fr; } }
+.card-team { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--surface); }
+.card-team h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.unit { display: flex; align-items: center; gap: 10px; margin-top: 9px; font-size: 14px; }
+.unit .lbl { width: 62px; color: var(--ink-3); }
+.unit .track { flex: 1; height: 7px; border-radius: 4px; background: var(--data-soft); position: relative; }
+.unit .fill { position: absolute; top: 0; height: 7px; border-radius: 4px; background: var(--data); }
+.unit .val { width: 78px; text-align: right; }
+.note { margin-top: 14px; font-size: 13.5px; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: 11px; }
+
+/* ---------- tables ---------- */
+.scroller { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--ink); }
+td.r, th.r { text-align: right; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.focus td { background: var(--accent-soft); }
+tr.focus td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.mini { display: inline-block; height: 7px; border-radius: 4px; background: var(--data); vertical-align: middle; }
+.move-up { color: var(--good); } .move-down { color: var(--bad); } .move-flat { color: var(--ink-3); }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.toolbar input[type="search"] { max-width: 260px; }
+
+/* ---------- upcoming slate ---------- */
+.slate-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chip {
+  padding: 6px 12px; border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--ink-2); border-radius: 999px; cursor: pointer;
+  font: 600 13px/1 "Source Sans 3", sans-serif;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.daygroup { margin-top: 22px; }
+.daygroup:first-child { margin-top: 0; }
+.dayhead {
+  font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-3);
+  padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px;
+}
+.game {
+  display: grid; grid-template-columns: 60px 1fr auto auto;
+  gap: 14px; align-items: center; padding: 11px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.game:last-child { border-bottom: 0; }
+.game.focus { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+@media (max-width: 640px) {
+  .game { grid-template-columns: 52px 1fr auto; }
+  .game .total { display: none; }
+}
+.game .time { color: var(--ink-3); font-size: 13px; }
+.game .teams { font-size: 15px; line-height: 1.35; }
+.game .teams .at { color: var(--ink-3); }
+.game .pick { text-align: right; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.game .pick .prob { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-3); }
+.game .total { text-align: right; color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.game .total span { display: block; font-size: 12px; color: var(--ink-3); }
+.gap {
+  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; vertical-align: 1px;
+}
+.gap.none { background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--line); }
+.gap.small { background: var(--data-soft); color: var(--data); }
+.gap.big { background: var(--accent-soft); color: var(--accent); }
+.empty { color: var(--ink-3); font-size: 14px; padding: 8px 4px; }
+
+/* ---------- last week's results ----------
+   Named `grade`, not `result`: the matchup engine already owns `.result`
+   for its projection box, and reusing it turned that box into a grid
+   row. Check for an existing class before adding one. */
+.scoreline { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+.scoreline .stat { min-width: 118px; }
+.scoreline .k { font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-3); }
+.scoreline .v { font-size: 22px; font-weight: 600; margin-top: 4px; }
+.scoreline .v.good { color: var(--good); }
+.scoreline .v.bad { color: var(--bad); }
+.verdict { font-size: 14px; color: var(--ink-2); border-left: 2px solid var(--line);
+  padding-left: 12px; margin: 0 0 20px; }
+.grade {
+  display: grid; grid-template-columns: 1fr 152px 152px 72px;
+  gap: 14px; align-items: center; padding: 11px 4px;
+  border-bottom: 1px solid var(--line); font-size: 14.5px;
+}
+.grade:last-child { border-bottom: 0; }
+.grade.focus { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.grade.head { border-bottom: 1px solid var(--line); padding-bottom: 8px;
+  font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ink-3); }
+@media (max-width: 700px) {
+  .grade { grid-template-columns: 1fr 110px 58px; }
+  .grade .marketcol { display: none; }
+}
+.grade .final { color: var(--ink-3); font-size: 13px; }
+/* Named `gradeline`, not `line`: `.line` is already the matchup engine's
+   40px display headline, and `.result .line` inherited that size — the
+   numbers rendered enormous and overlapped the next column. */
+/* Long school names ("North Dakota State by 9.5") overran a nowrap
+   column and collided with the next one. Let them wrap instead. */
+.grade .gradeline { text-align: right; white-space: normal;
+  overflow-wrap: anywhere; line-height: 1.25;
+  font-family: "Source Sans 3", sans-serif; font-size: 14.5px; font-weight: 600; }
+.grade .gradeline small { display: block; color: var(--ink-3);
+  font-size: 12px; font-weight: 400; }
+.grade .miss { text-align: right; font-weight: 600; white-space: nowrap; }
+.grade .miss.win { color: var(--good); }
+.grade .miss.lose { color: var(--ink-3); }
+
+/* ---------- model card ---------- */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
+.facts .k { font: 600 11px/1 "Source Sans 3", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.facts .v { font-size: 22px; font-weight: 600; margin-top: 5px; }
+.facts .d { font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+.caveats { margin: 18px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+.caveats li { margin-bottom: 7px; }
+footer { margin-top: 26px; color: var(--ink-3); font-size: 13px; }
+
+/* ---------- refresh bar ---------- */
+/* `.controls` sets display:flex, which outranks the browser's own
+   [hidden] { display: none } — a class beats an attribute selector.
+   Without the rule below, a hidden bar still renders: the published
+   Artifact would show a dead Refresh button it can never honour. */
+.controls[hidden] { display: none; }
+.controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 18px; margin-bottom: 24px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.controls .state { font-size: 14px; color: var(--ink-2); }
+.controls .state strong { color: var(--ink); }
+.controls .spacer { flex: 1; }
+button.refresh {
+  padding: 9px 16px; border: 0; border-radius: 8px; cursor: pointer;
+  font: 600 14px/1.2 "Source Sans 3", sans-serif; color: #fff;
+  background: var(--accent);
+}
+button.refresh:hover:not(:disabled) { filter: brightness(1.08); }
+button.refresh:disabled { opacity: .55; cursor: default; }
+.controls .meter { font-size: 13px; color: var(--ink-3); }
+.controls .note { font-size: 13px; color: var(--ink-3); }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--good); margin-right: 7px; vertical-align: middle; }
+.dot.idle { background: var(--ink-3); }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.dot.working { background: var(--accent); animation: pulse 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dot.working { animation: none; } }
+
+/* ---------- save as PDF ---------- */
+.stamp-actions { margin-top: 14px; display: flex; flex-direction: column;
+  align-items: flex-end; gap: 6px; }
+button.ghost {
+  padding: 7px 13px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+  font: 600 13px/1.2 "Source Sans 3", sans-serif; color: var(--ink);
+  background: var(--surface);
+}
+button.ghost:hover { border-color: var(--ink-3); }
+.pdf-note { max-width: 260px; font-size: 12.5px; color: var(--ink-3); text-align: right; }
+.print-only { display: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ================= 2. installable-app layer ================= */
+:root { --appbar: #C8102E; --tabbar-h: 58px; color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+[hidden] { display: none !important; }
+
+/* App bar: crimson in both themes, so the iPhone's white status-bar text
+   (which sits on top of it when installed) always reads. */
+.appbar { position: sticky; top: 0; z-index: 20; background: var(--appbar); color: #fff;
+  padding: calc(env(safe-area-inset-top) + 8px) 16px 9px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.12); }
+.appbar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 10px; min-height: 30px; }
+.appbar .mark { font: 800 15px/1 Archivo, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+.appbar .mark b { font-weight: 800; background: #fff; color: var(--appbar); border-radius: 4px; padding: 3px 5px; margin-right: 6px; letter-spacing: -.03em; }
+.appbar .fresh { margin-left: auto; font: 600 13px/1.25 "Source Sans 3", sans-serif; text-align: right; opacity: .95; }
+.badge-offline { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.7); font: 700 11px/1 "Source Sans 3", sans-serif;
+  letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.badge-offline::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .8; }
+
+/* Loading / failure states before the ratings arrive */
+.status-msg { max-width: 520px; margin: 48px auto; text-align: center; color: var(--ink-2); font-size: 15px; }
+
+/* Tap targets: at least 44 x 44 pt everywhere */
+.venue button, .chip, button.ghost, button.refresh, select, input[type="search"] { min-height: 44px; }
+.chip { display: inline-flex; align-items: center; padding: 0 14px; }
+th.sortable { height: 44px; }
+input[type="range"] { height: 44px; margin: 0; }
+.scroller { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+
+/* Share */
+.share-row { display: flex; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+button.share { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 0; border-radius: 8px; cursor: pointer; background: var(--accent); color: #fff;
+  font: 600 15px/1.2 "Source Sans 3", sans-serif; }
+button.share svg { width: 18px; height: 18px; }
+.share-note { font-size: 13px; color: var(--ink-3); }
+
+/* Footer: on every tab */
+.site-footer { margin-top: 26px; color: var(--ink-3); font-size: 13px; text-align: center; }
+
+/* Bottom sheet messages: install help and "new ratings" */
+.sheet { position: fixed; left: 12px; right: 12px; z-index: 30;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px);
+  max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 6px;
+  background: var(--ink); color: var(--ground); border-radius: 12px; box-shadow: var(--shadow);
+  padding: 4px 4px 4px 16px; font-size: 15px; }
+.sheet .msg { flex: 1; padding: 8px 0; }
+.sheet button { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: inherit;
+  font: 600 22px/1 "Source Sans 3", sans-serif; cursor: pointer; border-radius: 8px; }
+button.sheet { width: auto; text-align: left; cursor: pointer; padding: 14px 16px; min-height: 52px;
+  font: 600 15px/1.3 "Source Sans 3", sans-serif; border: 0; background: var(--accent); color: #fff; }
+.sheet + .sheet { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 76px); }
+
+/* Bottom tab bar */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.tabbar button { flex: 1 1 0; min-width: 44px; min-height: var(--tabbar-h); border: 0; background: transparent;
+  color: var(--ink-3); cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3px; padding: 6px 2px; font: 600 11px/1 "Source Sans 3", sans-serif; }
+.tabbar button svg { width: 24px; height: 24px; }
+.tabbar button[aria-selected="true"] { color: var(--accent); }
+
+/* Phones and small tablets: one tab at a time, tab bar at the bottom */
+@media (max-width: 899px) {
+  .wrap { padding: 18px 12px calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px); }
+  .tabpanel:not(.active) { display: none; }
+  body:not([data-tab="matchup"]) .masthead { display: none; }
+  .masthead { margin-bottom: 18px; gap: 12px; }
+  .stamp { text-align: left; }
+  .stamp-actions { align-items: flex-start; }
+  .pdf-note { text-align: left; }
+  .panel-head { padding: 14px; }
+  .panel-body { padding: 14px; }
+  .result { padding: 16px; }
+  .venue button { min-width: 0; }
+  .toolbar, .toolbar input[type="search"] { width: 100%; max-width: none; }
+  /* While a sheet is up, leave room so it never hides the last row */
+  body.has-sheet .wrap { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 96px); }
+}
+/* Desktop: the full single page, as before; no tab bar */
+@media (min-width: 900px) {
+  .tabbar { display: none; }
+  .tabpanel + .tabpanel { margin-top: 24px; }
+  .sheet { bottom: 20px; }
+  .sheet + .sheet { bottom: 86px; }
+}

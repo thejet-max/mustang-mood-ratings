@@ -1,0 +1,21 @@
+{
+  "id": "/mustang-mood-ratings/",
+  "name": "Mustang Mood Ratings",
+  "short_name": "TMM Ratings",
+  "description": "College football power ratings from the Mustang Mood: matchups, this week's slate, last week graded, ACC and SWC legacy polls, and every FBS team.",
+  "start_url": "/mustang-mood-ratings/",
+  "scope": "/mustang-mood-ratings/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#C8102E",
+  "background_color": "#131C2E",
+  "lang": "en",
+  "categories": ["sports"],
+  "icons": [
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

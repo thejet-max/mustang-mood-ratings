@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Original "TMM" mark for Mustang Mood Ratings: navy field, white
+       letters, a crimson rating bar. No school or league artwork. -->
+  <rect width="512" height="512" fill="#131C2E"/>
+  <g id="mark">
+    <text x="256" y="292" text-anchor="middle" fill="#FFFFFF"
+          font-family="Archivo, sans-serif" font-weight="800" font-size="178"
+          letter-spacing="-8">TMM</text>
+    <rect x="108" y="330" width="296" height="30" rx="4" fill="#C8102E"/>
+    <rect x="108" y="374" width="190" height="14" rx="3" fill="#4C7DF0"/>
+  </g>
+</svg>
