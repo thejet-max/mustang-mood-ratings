@@ -27,13 +27,13 @@ const SHELL_FILES = [
   "fonts/ibm-plex-mono-400.woff2",
   "fonts/ibm-plex-mono-500.woff2",
   "fonts/ibm-plex-mono-600.woff2",
-  "icons/favicon-32.png",
+  "icons/favicon-32-v2.png",
   "icons/logo-wordmark.png",
-  "icons/apple-touch-icon.png",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "icons/maskable-192.png",
-  "icons/maskable-512.png",
+  "icons/apple-touch-icon-v2.png",
+  "icons/icon-192-v2.png",
+  "icons/icon-512-v2.png",
+  "icons/maskable-192-v2.png",
+  "icons/maskable-512-v2.png",
 ];
 
 const scoped = path => new URL(path, self.registration.scope).href;
