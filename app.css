@@ -316,7 +316,10 @@ body { -webkit-tap-highlight-color: transparent;
   box-shadow: 0 1px 0 rgba(0,0,0,.12); }
 .appbar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 10px; min-height: 30px; }
 .appbar .mark { font: 800 15px/1 Archivo, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
-.appbar .mark b { font-weight: 800; background: #fff; color: var(--appbar); border-radius: 4px; padding: 3px 5px; margin-right: 6px; letter-spacing: -.03em; }
+.appbar .mark { display: inline-flex; align-items: center; gap: 8px; }
+/* The podcast logo, on a light tile: its red letters would vanish on the red bar */
+.appbar .mark img { display: block; height: 36px; width: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+@media (max-width: 380px) { .appbar .mark { font-size: 0; gap: 0; } }   /* tiny phones: logo only */
 .appbar .fresh { margin-left: auto; font: 600 13px/1.25 "Source Sans 3", sans-serif; text-align: right; opacity: .95; }
 .badge-offline { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
   border: 1px solid rgba(255,255,255,.7); font: 700 11px/1 "Source Sans 3", sans-serif;
