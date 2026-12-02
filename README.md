@@ -31,7 +31,7 @@ On Android, open the link in Chrome and choose **Install app** from the menu.
 The ratings are produced by a separate model that is not in this
 repository; this repo only holds the published numbers.
 
-The "TMM" icon is original artwork. It is not affiliated with SMU, the
-NCAA or any conference.
+The app icon is The Mustang Mood podcast's logo. The podcast and this
+app are not affiliated with SMU, the NCAA or any conference.
 
 *Content and analysis only — nothing here is betting advice.*
