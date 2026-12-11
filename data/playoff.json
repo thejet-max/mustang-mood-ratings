@@ -1,0 +1,28 @@
+{
+  "season": 2026,
+  "title": "2026-27 College Football Playoff",
+  "asOf": "Bracket set Dec 6, 2026 (committee final ranking; ESPN, NBC).",
+  "note": "Higher seed hosts the first round on campus. Quarterfinals, semifinals and the championship are neutral-site games in the model.",
+  "seeds": {
+    "1": "Georgia", "2": "Utah", "3": "Notre Dame", "4": "Wake Forest",
+    "5": "Texas", "6": "Tennessee", "7": "Miami", "8": "BYU",
+    "9": "Indiana", "10": "Texas Tech", "11": "Iowa", "12": "Boise State"
+  },
+  "rounds": ["First Round", "Quarterfinals", "Semifinals", "Championship"],
+  "games": [
+    {"id": "r8v9",  "round": 0, "when": "Sat Dec 19", "campus": true, "a": {"seed": 8},  "b": {"seed": 9}},
+    {"id": "r5v12", "round": 0, "when": "Fri Dec 18", "campus": true, "a": {"seed": 5},  "b": {"seed": 12}},
+    {"id": "r7v10", "round": 0, "when": "Sat Dec 19", "campus": true, "a": {"seed": 7},  "b": {"seed": 10}},
+    {"id": "r6v11", "round": 0, "when": "Sat Dec 19", "campus": true, "a": {"seed": 6},  "b": {"seed": 11}},
+
+    {"id": "q1", "round": 1, "label": "Peach Bowl",  "when": "Fri Jan 1",  "a": {"seed": 1}, "b": {"from": "r8v9"}},
+    {"id": "q4", "round": 1, "label": "Rose Bowl",   "when": "Fri Jan 1",  "a": {"seed": 4}, "b": {"from": "r5v12"}},
+    {"id": "q2", "round": 1, "label": "Fiesta Bowl", "when": "Wed Dec 30", "a": {"seed": 2}, "b": {"from": "r7v10"}},
+    {"id": "q3", "round": 1, "label": "Cotton Bowl", "when": "Fri Jan 1",  "a": {"seed": 3}, "b": {"from": "r6v11"}},
+
+    {"id": "s1", "round": 2, "label": "Semifinal", "when": "Jan 14–15", "a": {"from": "q1"}, "b": {"from": "q4"}},
+    {"id": "s2", "round": 2, "label": "Semifinal", "when": "Jan 14–15", "a": {"from": "q2"}, "b": {"from": "q3"}},
+
+    {"id": "f", "round": 3, "label": "National Championship", "when": "Mon Jan 25", "a": {"from": "s1"}, "b": {"from": "s2"}}
+  ]
+}

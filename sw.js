@@ -21,6 +21,8 @@ const SHELL_FILES = [
   "app.css",
   "print.css",
   "app.js",
+  "playoff.js",
+  "data/playoff.json",
   "manifest.webmanifest",
   "fonts/archivo.woff2",
   "fonts/source-sans-3.woff2",

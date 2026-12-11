@@ -22,6 +22,7 @@ On Android, open the link in Chrome and choose **Install app** from the menu.
 | File | What it is |
 |---|---|
 | `index.html`, `app.css`, `print.css`, `app.js` | the app |
+| `playoff.js`, `data/playoff.json` | the Playoff predictor tab and the bracket it reads (edit the JSON when the bracket changes) |
 | `data/ratings.json` | this week's ratings, replaced every week |
 | `sw.js` | the service worker that makes it work offline |
 | `manifest.webmanifest`, `icons/` | what makes it installable |

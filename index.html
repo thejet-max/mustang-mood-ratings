@@ -162,6 +162,25 @@
   </section>
   </div>
 
+  <div class="tabpanel" id="tab-playoff" role="tabpanel" aria-labelledby="t-playoff">
+  <section class="panel">
+    <div class="panel-head"><h2>Playoff predictor</h2><span class="hint" id="po-hint"></span></div>
+    <div class="panel-body">
+      <div class="po-champ" id="po-champ">Loading the bracket…</div>
+      <div class="po-controls">
+        <button type="button" class="chip" id="po-model">Use the model’s picks</button>
+        <button type="button" class="chip" id="po-clear">Clear my picks</button>
+        <button type="button" class="chip share" id="po-share">Share my bracket</button>
+        <span class="share-note" id="po-share-note" role="status"></span>
+      </div>
+      <div class="scroller po-scroll"><div class="po-bracket" id="bracket"></div></div>
+      <h3 class="po-h3">Chance to advance, from the model</h3>
+      <div class="scroller"><table id="po-odds"></table></div>
+      <p class="empty" id="po-note"></p>
+    </div>
+  </section>
+  </div>
+
   <div class="tabpanel" id="tab-teams" role="tabpanel" aria-labelledby="t-teams">
   <section class="panel">
     <div class="panel-head">
@@ -211,12 +230,15 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Graded</button>
   <button type="button" role="tab" id="t-polls" data-tab="polls" aria-controls="tab-polls" aria-selected="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/></svg>Polls</button>
+  <button type="button" role="tab" id="t-playoff" data-tab="playoff" aria-controls="tab-playoff" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6v4H3zM3 15h6v4H3zM15 10h6v4h-6zM9 7h3v10H9M12 12h3"/></svg>Playoff</button>
   <button type="button" role="tab" id="t-teams" data-tab="teams" aria-controls="tab-teams" aria-selected="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>Teams</button>
   <button type="button" role="tab" id="t-about" data-tab="about" aria-controls="tab-about" aria-selected="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>About</button>
 </nav>
 
+<script src="playoff.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

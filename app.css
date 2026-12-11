@@ -394,3 +394,32 @@ button.sheet { width: auto; text-align: left; cursor: pointer; padding: 14px 16p
   .sheet { bottom: 20px; }
   .sheet + .sheet { bottom: 86px; }
 }
+
+/* ---- Playoff predictor ---- */
+.po-champ { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.po-c { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: var(--surface-2); }
+.po-c.mine { background: var(--accent-soft); border-color: var(--accent); }
+.po-name { font: 800 22px/1.15 "Archivo", sans-serif; margin: 4px 0; }
+.po-sub { font-size: 13px; color: var(--ink-2); }
+.po-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.po-scroll { padding-bottom: 6px; }
+.po-bracket { position: relative; display: grid; grid-template-columns: repeat(4, 220px); column-gap: 36px;
+  grid-template-rows: auto repeat(4, auto); row-gap: 14px; width: max-content; padding: 2px; }
+.po-lines { position: absolute; left: 0; top: 0; pointer-events: none; }
+.po-lines path { fill: none; stroke: var(--line); stroke-width: 2; }
+.po-colh { font: 700 12px/1 "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.pg { position: relative; align-self: center; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); overflow: hidden; }
+.pg-h { font-size: 11px; color: var(--ink-3); padding: 6px 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.pt { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 10px; border: 0;
+  background: transparent; color: var(--ink); text-align: left; font: 600 14px/1.1 "Source Sans 3", sans-serif; cursor: pointer; }
+.pt + .pt { border-top: 1px solid var(--line); }
+.pt .seed { width: 20px; color: var(--ink-3); font-size: 12px; }
+.pt .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt .pc { color: var(--ink-3); font-size: 12px; }
+.pt.fav .pc { color: var(--ink); font-weight: 600; }
+.pt.sel { background: var(--accent); color: #fff; }
+.pt.sel .seed, .pt.sel .pc { color: #fff; }
+.pt.empty { color: var(--ink-3); font-weight: 400; font-size: 12px; cursor: default; }
+.po-h3 { font-size: 15px; font-weight: 700; margin: 20px 0 8px; }
+@media (max-width: 380px) { .po-champ { grid-template-columns: 1fr; } }

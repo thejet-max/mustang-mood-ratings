@@ -14,7 +14,7 @@
   "use strict";
 
   const DATA_URL = "data/ratings.json";
-  const TABS = ["matchup", "slate", "graded", "polls", "teams", "about"];
+  const TABS = ["matchup", "slate", "graded", "polls", "playoff", "teams", "about"];
   const $ = id => document.getElementById(id);
 
   let current = null;            // the payload on screen
@@ -177,7 +177,8 @@
       $("tab-" + t).classList.toggle("active", t === name);
       $("t-" + t).setAttribute("aria-selected", String(t === name));
     }
-    const hash = name === "matchup" && hooks.matchupHash ? hooks.matchupHash() : "#" + name;
+    const hashFor = hooks[name + "Hash"];
+    const hash = hashFor ? hashFor() : "#" + name;
     if (location.hash !== hash) history.replaceState(null, "", hash);
     if (scroll) window.scrollTo(0, 0);
   }
@@ -187,6 +188,7 @@
     setTab(tabFromHash(), { scroll: false });
     window.addEventListener("hashchange", () => {
       if (hooks.applyMatchupHash) hooks.applyMatchupHash();
+      if (hooks.applyPlayoffHash) hooks.applyPlayoffHash();
       setTab(tabFromHash(), { scroll: false });
     });
     hooks.ready = true;
@@ -791,6 +793,7 @@
       }
     }, 800);
   });
+  if (window.TMMPlayoff) window.TMMPlayoff.init(D, { byName, cdf, hooks });
   }
 
   start();
